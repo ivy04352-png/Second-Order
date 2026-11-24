@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Air France 447, 2009: they were trained to fly a plane that never fails - Second Order</title>
+  <meta name="description" content="Air France 447 stalled for three and a half minutes with a working engine and a clear stall warning. The pilots pulled the nose up the whole way down. The industry had spent a decade training pilots to manage automation, not to fly without it.">
+  <link rel="stylesheet" href="../style.css">
+</head>
+<body>
+  <div class="wrap">
+    <header class="site-header">
+      <h1><a href="../index.html">Second Order</a></h1>
+      <p class="tagline">How systems behave under pressure, versus how they say they behave.</p>
+    </header>
+
+    <main>
+      <a class="back-link" href="../index.html">&larr; All posts</a>
+
+      <article class="post">
+        <h1>Air France 447, 2009: they were trained to fly a plane that never fails</h1>
+        <p class="post-meta">November 24, 2026</p>
+
+        <p>On June 1, 2009, an Air France Airbus A330 stalled at 38,000 feet and fell into the Atlantic for three and a half minutes. Both engines kept running the entire time. The stall warning sounded for 54 seconds straight. The pilot flying the aircraft pulled the nose up almost continuously, which is the one input guaranteed to keep a stalled plane stalled. All 228 people on board died because three licensed pilots could not perform the most basic maneuver in aviation: recognize a stall and push the nose down. The industry's conclusion was that these particular pilots failed. The real finding, buried in the French investigation's own report, is that the training system does not teach pilots to fly without automation. It teaches them to manage automation, and assumes the automation will not go away.</p>
+
+        <p>The trigger was mundane. Ice crystals blocked the plane's pitot tubes, the probes that measure airspeed. The autopilot and autothrust disconnected, as designed, because they had nothing reliable to fly on. Control reverted to a mode with fewer built-in protections. None of this was unprecedented. The same pitot probes had iced up on other Airbus flights before, and the fix was already known: fly a stable pitch and power setting by hand until the ice cleared, usually under a minute. The co-pilot flying that night had never practiced this at high altitude, in a simulator or otherwise. French investigators found he had received no training for hand-flying at cruise altitude with unreliable airspeed data. Neither had most other pilots on the type. The maneuver was in the manual. It was not in anyone's hands.</p>
+
+        <p>What happened next makes the case harder to write off as one bad night. The pilot pulled back on the stick and the plane climbed sharply, well above its intended altitude, within seconds of the autopilot dropping out. The investigators could not fully explain this first pull-up, but they could explain what happened after: the flight director, a display that draws crosshairs showing the pilot where to point the nose, kept reappearing and kept telling him to climb. It was computing guidance from the same unreliable data that had just caused the failure, but nothing in the system knew that and switched it off. A pilot trained to treat the flight director as ground truth did what it told him, repeatedly, even as the stall warning screamed the opposite case. Investigators called this a central cause of the crash and told European regulators that a flight director should either shut itself off in a stall or stop issuing commands that make the stall worse. Years later, nobody had fully fixed that behavior across the fleet.</p>
+
+        <p>This is the actual argument: automation does not just fail, it fails plausibly, and plausible failure is more dangerous than honest failure. A system that goes dark tells the operator to take over. A system that stays lit and keeps giving confident, wrong instructions tells the operator to keep trusting it. Pilots had spent years being trained to defer to exactly this kind of display, because almost all of the time it is right and overriding it is the error. The 2012 final report put it plainly: training and recurrent checks "did not generate the expected behavior in any acceptable reliable way." That is not a complaint about three specific pilots. It is an admission that the whole training pipeline optimizes for the 99.9% of flights where the automation works, and treats the remaining fraction as an edge case instead of the actual job.</p>
+
+        <p>The fix the industry picked afterward, more hand-flying practice and startle training, treats this as a skills gap. It is a design philosophy gap. An aircraft that can fly itself almost all the time will produce pilots who are worse at flying it the rest of the time, and no amount of retraining fully reverses that trade once the automation is reliable enough to be boring. The honest position is that this is not a bug to patch. It is the price of automation that works as well as it does, paid in a currency the industry would rather not put on the balance sheet until a plane goes into the ocean.</p>
+
+        <p><em>Sources: Bureau d'Enquêtes et d'Analyses, "Final Report on the Accident on 1st June 2009 to the Airbus A330-203 ... Air France flight AF 447" (2012); Flight Safety Foundation, Aviation Safety World, "Sustained Stall"; The New York Times, "Report on Air France Flight 447 Cites Conflicting Data in Cockpit" (2012).</em></p>
+      </article>
+    </main>
+
+    <footer class="site-footer">
+      <p>Second Order. Independent notes, public sources only.</p>
+    </footer>
+  </div>
+</body>
+</html>
