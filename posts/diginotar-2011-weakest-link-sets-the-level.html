@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>DigiNotar, 2011: the browser padlock is only as honest as the worst company that can issue one. Second Order</title>
+  <meta name="description" content="A small Dutch certificate authority got hacked in 2011, and the fix for Iranian Gmail users was to delete DigiNotar from every browser's trust list. That fix does not solve the actual problem. Any of the other few hundred companies on that list can do the same damage.">
+  <link rel="stylesheet" href="../style.css">
+</head>
+<body>
+  <div class="wrap">
+    <header class="site-header">
+      <h1><a href="../index.html">Second Order</a></h1>
+      <p class="tagline">How systems behave under pressure, versus how they say they behave.</p>
+    </header>
+
+    <main>
+      <a class="back-link" href="../index.html">&larr; All posts</a>
+
+      <article class="post">
+        <h1>DigiNotar, 2011: the browser padlock is only as honest as the worst company that can issue one</h1>
+        <p class="post-meta">November 25, 2026</p>
+
+        <p>In the summer of 2011, an Iranian Gmail user got a certificate warning he should never have seen. He reported it to Google. What followed was not a story about one incompetent Dutch company losing control of its servers, though DigiNotar certainly did that. It is a story about a trust model that was already broken before anyone touched DigiNotar's network. The browser padlock tells you a site is who it says it is, because some certificate authority vouched for it. Every browser trusts several hundred of these authorities equally, anywhere in the world, for any domain. That means the system's real security level is set by its worst member, not its best one. DigiNotar just proved it.</p>
+
+        <p>The attacker got into DigiNotar's web servers on June 17, 2011, and reached the certificate-issuing servers by July 1. Nobody at DigiNotar noticed for weeks. Between July 10 and July 20, the intruder used that access to sign at least 531 fraudulent certificates, including one for *.google.com, plus others for Yahoo, Skype, Mozilla's add-on update service, Microsoft's update service, and the Tor Project. DigiNotar detected the intrusion internally on July 19, during the fraud, and started revoking some certificates. It did not tell anyone. The fake Google certificate was not revoked until July 29, nine days after DigiNotar knew something was wrong, and the company said nothing in public. A press release from VASCO, DigiNotar's new parent company, quoted its president calling DigiNotar's certificates "among the most reliable in the field." That release went out on June 20, one day after DigiNotar's own staff had logged the first signs of an intrusion.</p>
+
+        <p>The certificates sat unused for weeks, then started appearing in man-in-the-middle attacks against Iranian internet users, mostly against Gmail. Fox-IT, the Dutch firm brought in to investigate, found that during the attack window nearly all traffic checking whether those certificates were still valid came from Iran, when normally that traffic is negligible. Google later estimated roughly 300,000 distinct Google accounts were hit. An Iranian government internet service provider would have been well placed to run exactly this kind of interception at scale, and investigators pointed in that direction, though nobody has ever been charged. The forged certificate did not make the interception possible. Iranian ISPs could already see the traffic. It made the interception invisible, because the browser told every user the connection was secure.</p>
+
+        <p>Fox-IT's final report found that all eight of DigiNotar's certificate-issuing servers had been compromised, and that DigiNotar's own logs were not reliable enough to say with confidence what the intruder had and hadn't done. The company had no segmentation worth the name between its ordinary office network and the servers that held the actual signing keys for its certificate authority business, which is the one asset a certificate authority exists to protect. Within two weeks of the public disclosure, every major browser pulled DigiNotar's root certificates from their trust stores. The Dutch government took over DigiNotar's operations on September 3. The company was bankrupt within the month.</p>
+
+        <p>Deleting DigiNotar from the trust list fixed the DigiNotar problem and left the actual design alone. Any certificate authority on that list, and there are several hundred, can issue a trusted certificate for any domain on the internet, including domains it has no relationship with and no business certifying. A user's security depends not on the company whose site they're visiting, and not on the authority that issued that company's real certificate, but on every other authority in the list behaving correctly, all the time, everywhere. Security researchers had pointed this out for years before DigiNotar, mostly as a theoretical weakness. DigiNotar turned theory into three hundred thousand actual compromised accounts. The response from browser makers was certificate pinning, better logging requirements, and eventually Certificate Transparency, a public ledger that makes it harder to issue a rogue certificate without anyone noticing. Those are real, useful patches. None of them removed the underlying feature: the system still trusts its weakest member as much as its strongest, it just logs that member's mistakes more loudly now.</p>
+
+        <p>The honest reading of DigiNotar is not "a small company had bad security." Small companies have bad security constantly and it rarely matters this much, because most systems don't hand a small company the power to vouch for Google. The certificate authority model does exactly that, by design, for several hundred companies at once, in a dozen countries, under a dozen regulatory regimes, with wildly different competence. Nobody chose DigiNotar. An Iranian Gmail user never selected a Dutch firm to be in his trust chain. He inherited it, the way every browser user inherits every CA in the default list, without ever agreeing to rely on the worst one.</p>
+
+        <p><em>Sources: Fox-IT, "Black Tulip: Report of the Investigation into the DigiNotar Certificate Authority Breach," final report, August 2012; The Register, "Inside 'Operation Black Tulip': DigiNotar hack analysed," September 2011; BBC News, "Iranians hit in email hack attack," September 2011; Threatpost, "Final Report on DigiNotar Hack Shows Total Compromise of CA Servers," 2012.</em></p>
+      </article>
+    </main>
+
+    <footer class="site-footer">
+      <p>Second Order. Independent notes, public sources only.</p>
+    </footer>
+  </div>
+</body>
+</html>
