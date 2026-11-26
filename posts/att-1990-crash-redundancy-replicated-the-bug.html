@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AT&amp;T, 1990: the backup system was the same system - Second Order</title>
+  <meta name="description" content="AT&T's long-distance network had 114 identical switches for redundancy. On January 15, 1990, that redundancy is why a single line of bad code took down half the country's phone calls instead of one switch.">
+  <link rel="stylesheet" href="../style.css">
+</head>
+<body>
+  <div class="wrap">
+    <header class="site-header">
+      <h1><a href="../index.html">Second Order</a></h1>
+      <p class="tagline">How systems behave under pressure, versus how they say they behave.</p>
+    </header>
+
+    <main>
+      <a class="back-link" href="../index.html">&larr; All posts</a>
+
+      <article class="post">
+        <h1>AT&amp;T, 1990: the backup system was the same system</h1>
+        <p class="post-meta">November 26, 2026</p>
+
+        <p>On January 15, 1990, AT&amp;T's long-distance network carried 70% of America's calls through 114 switches. That afternoon, one switch in New York stumbled, recovered, and sent a routine "I'm back" message to its neighbors. Nine hours later, half the calls placed through AT&amp;T that day had failed to connect. The company lost over $60 million in call revenue alone. The cause was one bad line of C code. The reason it took down the whole network, instead of one switch, is that AT&amp;T had built in redundancy, and the redundancy was 114 copies of the same mistake.</p>
+
+        <p>The network's design looked sound on paper. Every 4ESS switch ran identical software, deployed in December 1989 to speed up how switches told each other they were back online after a reset. A switch that hiccuped would reset itself in four to six seconds and broadcast that it was healthy again. Other switches would update their records and move on. This had worked for years. The new code added a shortcut: a switch no longer had to wait for explicit confirmation that a neighbor was back up, it could infer that from the neighbor's next call-routing message. Faster, leaner, fewer round trips. It also had a bug: if a second message from the recovering switch arrived before the first one finished processing, a misplaced break statement sent execution down the wrong branch and corrupted the switch's internal state. The switch's own error-detection code caught the corruption and shut the switch down to reset, which is exactly what error-detection code is supposed to do.</p>
+
+        <p>Here is the part that makes this worth writing about. That shutdown was not a failure of the safety mechanism. It worked as designed, every single time. The switch detected a problem and took itself offline rather than keep running on bad data, which is textbook fault containment. The catastrophe was what happened next: the switch came back up and broadcast the same "I'm back" message that had just broken its neighbor, to every other switch on the network, all of which were running the identical vulnerable code. A switch going down and recovering is normal. A switch recovering and immediately handing the same loaded gun to 113 identical switches is not resilience, it is a single point of failure wearing a disguise. The flaw propagated node to node every four to six seconds for the better part of nine hours, and it did so precisely because the network had no diversity to stop it. AT&amp;T fixed the immediate crisis not by patching the bug mid-crash, but by throttling the signaling traffic across the whole network until the switches had enough breathing room to stop re-triggering each other.</p>
+
+        <p>The standard lesson people draw from this story is "test your code better." That is true and also beside the point. AT&amp;T's new software had been, by contemporary accounts, rigorously tested. The actual lesson is about what redundancy is for and what it is not for. Redundancy protects you against random, independent failures: a power supply dies, a disk fails, a cosmic ray flips a bit. It does nothing against a systemic failure, a flaw baked into every unit at build time. Running 114 identical switches did not give AT&amp;T 114 independent chances to stay up. It gave the bug 114 identical targets and a signaling network to deliver itself to each one. Monoculture dressed up as redundancy is one of the most common failure patterns in large infrastructure, and it keeps recurring because identical nodes are cheaper to build, test, and certify than diverse ones. Diversity costs money up front. Monoculture collects the bill later, all at once, nationwide.</p>
+
+        <p>The useful question isn't whether AT&amp;T should have tested harder. It's whether "redundant" should be allowed to mean "more copies of the same thing" at all. Most critical infrastructure still answers yes, because the alternative, genuinely independent backup systems with different code paths and different failure modes, is expensive and annoying to maintain. The 1990 crash didn't happen because AT&amp;T skipped a safeguard. It happened because the safeguard they built was, structurally, the same system twice.</p>
+
+        <p><em>Sources: California Polytechnic State University, "All Circuits are Busy Now: The 1990 AT&amp;T Long Distance Network Collapse"; Bruce Sterling, "The Hacker Crackdown," Part One; RISKS Digest vol. 9 issue 62, reporting AT&amp;T's account via Telephony magazine.</em></p>
+      </article>
+    </main>
+
+    <footer class="site-footer">
+      <p>Second Order. Independent notes, public sources only.</p>
+    </footer>
+  </div>
+</body>
+</html>
