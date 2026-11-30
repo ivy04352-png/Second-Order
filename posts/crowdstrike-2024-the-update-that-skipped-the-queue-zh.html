@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>2024年CrowdStrike事件：那套安全机制,偏偏没盖住出事的那块 - Second Order</title>
+  <meta name="description" content="CrowdStrike卖给客户一套分阶段发布的安全机制,专门用来拦住坏更新。它从来没覆盖到Rapid Response Content,也就是每天多次直接写进内核的那类文件。撞垮850万台机器的,正是这类文件。">
+  <link rel="stylesheet" href="../style.css">
+</head>
+<body>
+  <div class="wrap">
+    <header class="site-header">
+      <h1><a href="../index.html">Second Order</a></h1>
+      <p class="tagline">系统在压力下的真实表现,和它自称的表现。</p>
+    </header>
+
+    <main>
+      <a class="back-link" href="../index.html">&larr; 所有文章</a>
+
+      <article class="post">
+        <h1>2024年CrowdStrike事件：那套安全机制,偏偏没盖住出事的那块</h1>
+        <p class="post-meta">2026年11月30日</p>
+
+        <p>2024年7月19日,CrowdStrike给自家的Falcon传感器推送了一次例行的内容更新。几分钟内,850万台Windows设备蓝屏死机。航空公司停飞,医院取消手术。达美航空说这次五天的抢修花了它五亿美元,并为此起诉对方索赔。这不是黑客攻击。CrowdStrike自己动手,撞坏了自己的客户,用的还是一个客户根本无权拦截的文件。</p>
+
+        <p>比崩溃本身更让人不爽的是这一点:CrowdStrike本来就卖给客户一套专门防这种事的安全机制。你可以把Falcon设成延迟接收传感器更新,让新版本先在别人的机器上跑一段时间,没出事才轮到你。这套机制是真实存在的,对传感器主程序确实管用。但它从来没覆盖到真正出事的那个文件类型。</p>
+
+        <p>出事的文件叫channel file,属于CrowdStrike所谓的Rapid Response Content:一套每天推送多次、直接发给所有在线设备的行为检测规则,没有分阶段发布,客户也没有拒绝的选项。CrowdStrike把这类内容当成实时威胁情报流来处理,而不是当成跑在Windows内核里的代码。这个判断上的错位,才是整件事的核心。</p>
+
+        <p>技术上的漏洞本身很平常。Channel File 291这次更新里的一条新规则需要21个输入字段,但传感器的Content Interpreter只认得20个。CrowdStrike自己的根因分析报告说,负责把关的Content Validator存在逻辑错误,让这个字段数不对的文件照样通过了审核。Content Interpreter又没有运行时的边界检查来拦住多出来的那个字段,于是读取越过了数组末尾,直接崩溃。一个缺失的边界检查,同时发生在全世界每一台跑着Falcon的Windows机器上。</p>
+
+        <p>懂技术的人都知道,这就是个普通的bug。公司天天都在发普通的bug。这次不一样的地方在于,CrowdStrike其实早就为这种故障模式造好了解药,分阶段发布,却偏偏没把它用在最该用的那类更新上。传感器主程序改得慢,按软件的标准去测。检测规则天天改,审核起来更像是在改一张表格。一个更新类别的影响范围越大、发布越频繁,它受到的审查反而越松。</p>
+
+        <p>这才是值得记住的规律,跟CrowdStrike这家公司本身没多大关系。一个厂商宣传某项安全机制的时候,别去问这个机制管不管用。去问厂商自己的系统里,哪些部分根本不在这个机制的覆盖范围内。被排除在外的那部分,才真正显示出厂商心里认为风险在哪儿,而不是宣传材料上写的那套说法。CrowdStrike的分阶段发布听起来覆盖了所有更新,实际上只管了一种,另一种,也就是跑在内核层、全天候推送的那种,完全没人管。</p>
+
+        <p>冗余和分阶段发布常被包装成成熟工程团队该有的标配。其实不是。它们是针对某些类别的改动才做的决定,前提是有人记得要为那个类别操心。CrowdStrike这次出事,不是因为冗余机制失灵了。是因为一整条跑在内核层的发布流水线,从一开始就不在冗余的覆盖范围里,而外人根本看不出这条边界在哪儿,直到850万台机器一起撞上去,大家才知道。</p>
+
+        <p>如果你想判断一个厂商的安全承诺值不值钱,别去问那套机制做了什么。去问它没覆盖什么,再去问是谁划的那条线。真正的风险模型就藏在那里,不在写着"纵深防御"的那张幻灯片上。</p>
+
+        <p><em>资料来源:CrowdStrike,《Channel File 291事件根因分析》,2024年8月6日;CrowdStrike,《Falcon内容更新初步事件报告》,2024年7月;微软,《协助客户应对CrowdStrike事件》,2024年7月20日;路透社,《达美与CrowdStrike互相起诉》,2024年10月。</em></p>
+      </article>
+    </main>
+
+    <footer class="site-footer">
+      <p>Second Order. 独立撰写,仅使用公开资料。</p>
+    </footer>
+  </div>
+</body>
+</html>
