@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Knight Capital, 2012: The 97 Emails Nobody Read | Second Order</title>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header>
+<h1><a href="../index.html">Second Order</a></h1>
+</header>
+<main>
+<article>
+<h2>Knight Capital, 2012: The 97 Emails Nobody Read</h2>
+<p class="meta">December 7, 2026</p>
+
+<p>On the morning of August 1, 2012, a trading firm called Knight Capital Americas lost $460 million in 45 minutes. The cause was not a hacker, a market crash, or a rogue trader. It was a missed copy-paste. A technician deployed new code to seven of eight production servers and forgot the eighth. That is the whole technical story. Everything else is what happens when a company builds no way to catch a mistake that small.</p>
+
+<p>The thesis here is not "always test your code." Everyone already agrees with that and does it anyway. The real claim is this: most firms do not actually believe a single small error can destroy them, so they do not build controls sized for that belief. Knight did not lack competence. It lacked the conviction that catastrophe scales down to a single missed server, and that conviction is the only thing that produces real controls.</p>
+
+<p>Knight was one of the largest handlers of US equity orders. It routed trades through a system called SMARS, which took incoming "parent" orders and broke them into smaller "child" orders sent to exchanges. Years earlier, SMARS had a function called Power Peg, used to test other systems by buying high and selling low on purpose. Knight stopped using it in 2003. The code stayed on the servers. Nobody deleted it, because deleting it took effort and the function was not hurting anyone. That decision sat quietly for nine years.</p>
+
+<p>In 2005, Knight moved a piece of code inside SMARS, a counter that tracked how many shares of a parent order had already been filled. The move was unrelated to Power Peg. Nobody retested Power Peg afterward, because nobody was thinking about Power Peg. The move silently broke the one safeguard that would have stopped Power Peg from running wild if it were ever triggered again. Dead code does not stay inert. It waits for the rest of the system to change around it, and then it becomes live code with none of the protections anyone remembers putting there.</p>
+
+<p>In July 2012, Knight prepared for a new NYSE program and wrote code that reused the same on/off flag that used to switch on Power Peg. The plan was simple: delete Power Peg, repoint the flag to the new logic. Knight deployed the new code server by server, starting July 27. One technician did not copy it to the eighth server. Nobody reviewed the deployment. Knight had no written procedure requiring a second person to check. On August 1, the flag that was supposed to mean "use the new program" instead woke up Power Peg on that one server, with its fill-counter already broken since 2005.</p>
+
+<p>When the market opened, the seven correct servers worked fine. The eighth took in ordinary customer orders and, for each one, began firing child orders into the market without limit, because it could no longer tell when an order was filled. In 45 minutes it generated over 4 million executions across 154 stocks, 397 million shares, and left Knight holding an unplanned $3.5 billion long position and a $3.15 billion short position. The firm had been trying to fill 212 ordinary retail orders.</p>
+
+<p>The detail that makes this a story about organizational failure, not just a coding slip, is the 97 emails. Starting around 8:01 a.m., an hour and a half before the market opened, an internal system sent automated messages to a group inbox referencing SMARS and an error called "Power Peg disabled." It sent 97 of them before the opening bell. Nobody read them in time. They were not designed as alerts, so no one treated them as alerts, which is a polite way of saying Knight had built a system that could describe its own failure in writing and still fail to communicate it to a human being who could act.</p>
+
+<p>Once trading started and the problem became obvious, Knight's engineers tried to fix it live. One fix made things worse: they pulled the new code off the seven correctly running servers, which reactivated Power Peg on those too, widening the disaster rather than shrinking it. Knight had no kill switch for SMARS and no automated check comparing orders going out against orders expected. The firm had a $2 million internal position limit on the account where the executions piled up. That limit existed on paper and was not wired to anything that could enforce it.</p>
+
+<p>The SEC's later order was almost gentle in its phrasing: Knight's risk controls were "not reasonably designed" to manage the risk of its own market access. That is regulatory language for "you built a car with a speedometer that doesn't talk to the brakes." Knight paid a $12 million fine, a rounding error against the $460 million it actually lost, and the firm was acquired within months, unable to survive the hole in its capital.</p>
+
+<p>None of the individual failures here are exotic. Leaving dead code in production is common. Moving a safeguard without retesting everything downstream of it is common. Deploying without a second reviewer is common. Treating automated alerts as noise because they usually are noise is extremely common; the alternative is a pager that goes off constantly and trains everyone to ignore it. Knight's failure is ordinary practice, run at a scale where ordinary practice was no longer survivable.</p>
+
+<p>Here is the claim worth arguing with: the amount of process discipline a system needs does not track how clever or well-funded the organization is. It tracks how much damage one unreviewed deployment can cause before a human notices. Knight had excellent traders and excellent infrastructure in most respects, and none of that mattered, because the one place it was casual was the one place that could end the company in under an hour. Most firms are casual about something structurally similar right now and will find out which thing the hard way.</p>
+
+</article>
+</main>
+<footer>
+<p><a href="../index.html">&larr; Back to all posts</a></p>
+</footer>
+</body>
+</html>
