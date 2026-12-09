@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Bangladesh Bank, 2016: A Tanker Called Jupiter Saved Nine Hundred Million Dollars | Second Order</title>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header>
+<h1><a href="../index.html">Second Order</a></h1>
+</header>
+<main>
+<article>
+<h2>Bangladesh Bank, 2016: A Tanker Called Jupiter Saved Nine Hundred Million Dollars</h2>
+<p class="meta">December 9, 2026</p>
+
+<p>In February 2016, hackers stole the real SWIFT credentials of Bangladesh's central bank and used them to order the Federal Reserve Bank of New York to pay out $951 million of Bangladesh's own dollar reserves. The Fed paid $101 million of it before anyone stopped the rest. The thesis of this post is blunt: nothing designed to stop this fraud actually stopped it. The $850 million that did not go out the door was saved by a sanctions filter built for a different purpose, which happened to choke on the name of an oil tanker. Most of what banks call fraud control is paperwork that exists to assign blame afterward, not to prevent anything beforehand.</p>
+
+<p>The mechanics were not exotic. Attackers had been inside Bangladesh Bank's network for months, likely since a 2013 intrusion that was never fully cleaned up. They captured the credentials used to authorize SWIFT payment messages and the software Bangladesh Bank ran to print confirmation receipts for every transaction, a local program called Alliance Access. On the evening of Thursday, February 4, 2016, New York time, the attackers sent 35 payment instructions to the Fed, asking it to move Bangladesh Bank's reserve account to accounts in Sri Lanka and the Philippines. They picked the timing well. It was already the start of the weekend in Dhaka, and Friday in New York was about to run into a weekend of its own.</p>
+
+<p>The Fed approved five of the thirty-five payments before anything slowed it down. That is $101 million gone on the first pass, no questions asked, because the instructions were authenticated with real credentials over a real system that the Fed trusts by design. SWIFT is a messaging network, not a judgment call. If the message is properly signed, the Fed's systems treat it as Bangladesh Bank speaking, because that is the entire point of SWIFT. The fraud worked exactly as well as the system was built to let it work.</p>
+
+<p>Two things kept the other $850 million in the building, and neither was a fraud control. The first was a filing error at a Philippines bank called RCBC. One of the $20 million transfers named the beneficiary as the "Shalika Fandation" instead of "Shalika Foundation." Deutsche Bank, acting as an intermediary, queried the misspelling before passing the payment on, and the receiving bank in Sri Lanka held the funds and eventually reversed them. A bank employee happened to notice a typo. That is the control. Write that down next time someone tells you their anti-fraud system is state of the art.</p>
+
+<p>The second, and far larger, save had nothing to do with fraud detection at all. One of the fraudulent payment instructions listed a beneficiary address that included the word "Jupiter." The Fed's sanctions screening software, built to catch transactions linked to parties under U.S. sanctions, flagged the message, because Jupiter was also the name of an Iranian-linked oil tanker and shipping company on the sanctions list. Nobody involved in the heist had any connection to that tanker. It was a coincidence of language. But the hit forced a human at the Fed to stop and look at the batch of payment orders by hand, and that manual look is what kept the remaining roughly $850 million from leaving Bangladesh Bank's account. Reuters, which spent months reconstructing the episode, quotes a source close to the Fed calling it a "total fluke."</p>
+
+<p>Meanwhile the $81 million that did get out, split across four accounts at RCBC in the Philippines, vanished through casinos and money changers inside days, timed to land during the Lunar New Year holiday when regulators and bank staff were thin on the ground. Most of it was never recovered. Bangladesh Bank itself did not even notice the theft over the weekend, because the malware had disabled the printer that normally produced a paper trail of outgoing SWIFT messages, the one mechanism a human might have glanced at.</p>
+
+<p>Put the pieces together and the picture is not "the system worked, barely." It is "the system did not engage at all, and something unrelated to the system happened to." A sanctions screen built to keep the Fed out of trouble with the Treasury Department, not to catch thieves, caught the thieves by accident. A clerk's eye for spelling, not a software control, caught the other near miss. None of the actual, designed anti-fraud machinery at Bangladesh Bank, SWIFT, or the New York Fed did its job, because none of it was built to notice that a central bank suddenly wanted to pay strangers in two countries it rarely dealt with, in amounts wildly out of pattern, overnight, on a weekend. That pattern was obvious after the fact. Nobody had built anything to notice it before the fact.</p>
+
+<p>This is not a story about North Korea's hackers being clever, though the U.S. government has linked the operation to Lazarus Group, the same unit tied to the Sony Pictures breach. Cleverness is not in short supply among attackers; it never has been. The interesting failure belongs to the defenders, who had spent decades building a payments system on the assumption that a correctly signed message is a trustworthy message, and never built the much simpler check of asking whether a given message made sense coming from this customer, at this time, in this amount. Behavioral checks like that are not exotic technology. Credit card companies have run them for ordinary consumers since the 1990s. A central bank moving a billion dollars overnight apparently did not merit the same scrutiny as someone buying two tanks of petrol in different states.</p>
+
+<p>The argument worth having is not "banks should have better security," which is true of everything and says nothing. The argument is that institutions routinely mistake the existence of a control for its relevance to the actual threat. The Fed had sanctions screening, and it worked, for sanctions. Bangladesh Bank had a printer that logged transactions, and it worked, until the malware turned it off. Everyone involved could point to a control on an audit sheet. None of those controls were aimed at the thing that happened. When the real save arrives by accident, by an oil tanker's name or a misplaced vowel, that is not resilience. That is a confession that nobody built the control that mattered.</p>
+
+</article>
+</main>
+<footer>
+<p><a href="../index.html">&larr; Back to all posts</a></p>
+</footer>
+</body>
+</html>
