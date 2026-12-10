@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Southwest Airlines, 2022: the blizzard didn't break the system, it just showed up to collect. Second Order</title>
+  <meta name="description" content="Southwest's December 2022 meltdown cancelled 16,700 flights. The airline had already run the same failure twice, in June and October 2021, at lower load. It knew the cause both times and did not fix it.">
+  <link rel="stylesheet" href="../style.css">
+</head>
+<body>
+  <div class="wrap">
+    <header class="site-header">
+      <h1><a href="../index.html">Second Order</a></h1>
+      <p class="tagline">How systems behave under pressure, versus how they say they behave.</p>
+    </header>
+
+    <main>
+      <a class="back-link" href="../index.html">&larr; All posts</a>
+
+      <article class="post">
+        <h1>Southwest Airlines, 2022: the blizzard didn't break the system, it just showed up to collect</h1>
+        <p class="post-meta">December 10, 2026</p>
+
+        <p>Winter Storm Elliott hit the United States on December 21, 2022. Every airline took cancellations. By December 26, every major airline had recovered except one. Southwest Airlines cancelled over 16,700 flights across ten days and stranded more than two million passengers. The weather was real. It was not the cause. Southwest's own scheduling system had already failed this way twice before, at a fraction of the load, and the airline chose not to fix it.</p>
+
+        <p>Start with the software. Southwest assigns crews with a program called SkySolver. Court filings from a shareholder lawsuit describe it as "ancient by any standard." SkySolver could not handle a high volume of short-notice cancellations. When flights got cancelled in bulk, the system could not automatically re-match pilots and flight attendants to new aircraft. Southwest's staff had to do it by hand, reading phone calls and spreadsheets, for thousands of crew members at once. A second program, Baker, handled aircraft and passenger routing, and did not talk to SkySolver properly during disruptions. There was no internet-based system to push schedule changes to crews. Southwest routed that information through a call center, CHATNOC, where pilots and flight attendants phoned in to find out what plane they were on.</p>
+
+        <p>This is not a system that degrades gracefully under stress. It is a system with one working mode: normal operations, with low cancellation volume. Push cancellations past a threshold and the software stops being useful, and humans take over a job that was supposed to be automated. That threshold is the whole story.</p>
+
+        <p>Southwest crossed it twice before December 2022. In June 2021, a network issue with a weather data vendor triggered about 2,000 cancellations over three days, and the same manual crew re-matching breakdown followed. In October 2021, storms around Orlando triggered another roughly 2,000 cancellations over four days, with the identical result: aircraft and crews out of place, and no automated way to fix it. Both events made the news. Both drew public warnings from the pilots' union and the flight attendants' union, who told Southwest management the technology could not handle this and would fail again at a larger scale. Southwest's own executives later told Congress they understood the risk.</p>
+
+        <p>Nobody acted on it. December 2022 did not reveal a hidden flaw. It replayed a known failure mode, documented twice in the preceding eighteen months, at a volume ten times larger. That is not bad luck meeting bad weather. That is a company that ran the test twice, got the same answer twice, and declined to change anything before the real exam.</p>
+
+        <p>The Department of Transportation fined Southwest $140 million in 2023, the largest consumer protection penalty in its history, on top of more than $600 million the airline had to refund passengers. Southwest responded with a $1.3 billion plan to replace the scheduling technology. Both numbers are useful, because they tell you what the warnings in 2021 were worth to the company before the fine existed: nothing. A warning from a union has no price tag attached. A ten-day shutdown and a nine-figure penalty does. Southwest didn't lack the information to prevent this. It lacked a cost big enough to make the information matter.</p>
+
+        <p>Companies rarely miss their own weak points. Someone inside always knows, and in Southwest's case two unions said so in writing. What companies actually do is price the near-miss against the cost of the fix, and the near-miss wins that argument almost every time, right up until the day it loses badly enough to set a legal precedent. Southwest ran two live tests of its own crew scheduling system in 2021 and filed both under weather. The December 2022 blizzard wasn't an outlier. It was the third data point, and the first one expensive enough to count.</p>
+
+        <p><em>Sources: U.S. Department of Transportation, "DOT Penalizes Southwest Airlines $140 Million for 2022 Holiday Meltdown," December 18, 2023; In re Southwest Airlines Co. Securities Litigation, Southern District of Texas, Civil Action No. 4:23-CV-00115, operative complaint and memorandum opinion; Senate Committee on Commerce, Science, and Transportation hearing, February 2023.</em></p>
+      </article>
+    </main>
+
+    <footer class="site-footer">
+      <p>Second Order. Independent notes, public sources only.</p>
+    </footer>
+  </div>
+</body>
+</html>
