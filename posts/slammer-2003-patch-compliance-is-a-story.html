@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Slammer, 2003: the patch existed for six months. It didn't matter. Second Order</title>
+  <meta name="description" content="The SQL Slammer worm infected 75,000-plus hosts in ten minutes and knocked a nuclear plant's safety display offline. Microsoft had shipped the fix six months earlier. Patch compliance is not a technology problem.">
+  <link rel="stylesheet" href="../style.css">
+</head>
+<body>
+  <div class="wrap">
+    <header class="site-header">
+      <h1><a href="../index.html">Second Order</a></h1>
+      <p class="tagline">How systems behave under pressure, versus how they say they behave.</p>
+    </header>
+
+    <main>
+      <a class="back-link" href="../index.html">&larr; All posts</a>
+
+      <article class="post">
+        <h1>Slammer, 2003: the patch existed for six months. It didn't matter</h1>
+        <p class="post-meta">December 14, 2026</p>
+
+        <p>On January 25, 2003, a 376-byte program called SQL Slammer infected more than 90 percent of every vulnerable computer on the internet in about ten minutes. It doubled its population every 8.5 seconds. Among its victims was the Davis-Besse nuclear plant in Ohio, where it knocked out the safety monitoring display for almost five hours. Microsoft had released the patch for this exact flaw on July 10, 2002. Slammer hit six months and fifteen days later. The patch did not fail. Nobody installed it. That gap is the whole story, and it says patch compliance is not a technology problem. It is an inventory problem, and most organizations do not have an inventory.</p>
+
+        <p>The worm exploited a buffer overflow in Microsoft SQL Server 2000's resolution service, over UDP port 1434. One packet, badly formed on purpose, let an attacker run code on the machine. Microsoft had found and fixed this before the public even knew it existed, which is the best possible outcome a vendor can produce. It published a security bulletin on July 24, 2002, spelling out the exact risk. None of that helped the machines that were never patched, and there were a lot of them: somewhere between 75,000 and 300,000 hosts worldwide, a figure security researchers still argue over because so many of the infected machines were never supposed to be running SQL Server at all. Database engines ship bundled inside other software. Admins who never installed SQL Server directly were running it anyway, inside backup tools, inside monitoring consoles, invisible to whatever patch process they thought they had.</p>
+
+        <p>Davis-Besse is the cleanest case of this because the plant had a firewall, and the firewall was configured correctly to block port 1434. It just didn't matter. Slammer reached the plant's business network through a contractor's unsecured server, then crossed into the plant's operational network over a T1 line the contractor used to run a support application. That T1 line bypassed the firewall entirely. Plant staff believed the network was protected. They were right about the firewall and wrong about the network, because the firewall only covers the connections you know to point it at. Nobody at Davis-Besse had documented that T1 line as an external connection requiring the same controls. You cannot secure a path you don't know exists, and the people running the plant didn't know it existed until a worm found it for them.</p>
+
+        <p>The safety argument around this incident has always been reassuring and mostly beside the point. The reactor was already shut down for an unrelated inspection, the safety display had a redundant analog backup, and the plant's control and protection functions were never at risk. Fine. None of that changes what the display's four-hour-fifty-minute outage proves: a six-month-old, fully published, fully patched vulnerability still walked straight into critical infrastructure. The plant wasn't attacked by something sophisticated. It was attacked by something old, through a door nobody remembered building.</p>
+
+        <p>Scale that pattern up and it explains most of the worm's economic damage, which outside estimates put north of a billion dollars in recovery and lost productivity: Continental Airlines cancelled flights because its ticketing systems went down. Bank of America's ATM network stopped dispensing cash. None of these organizations lacked the patch. None of them lacked the technical means to apply it. What they lacked was a complete, accurate list of every machine on their network running vulnerable software, including the machines they didn't know were running it. Patch management software can push an update at scale in minutes. It cannot push an update to an asset nobody told it about.</p>
+
+        <p>This is why patch compliance reporting is mostly theater. An organization can report 98 percent patch compliance and mean 98 percent of the assets it knows about, which tells you nothing about the other 2 percent, the forgotten test server, the vendor's black-box appliance, the T1 line someone set up for a project that ended three years ago and never got torn down. Slammer didn't spread because patching is hard. It spread because knowing what you're running is harder, and almost nobody budgets time or money for that part. Security teams love to talk about patch velocity. They should be asked a simpler question first: can you actually list, right now, every machine that would need this patch? Most can't answer that in under a week. Slammer answered it in ten minutes, for them, for free.</p>
+
+        <p><em>Sources: CAIDA, "The Spread of the Sapphire/Slammer Worm" (D. Moore et al., 2003); IEEE Security &amp; Privacy, "Inside the Slammer Worm" (Moore et al., 2003); U.S. Nuclear Regulatory Commission, Information Notice 2003-14, "Potential Vulnerability of Plant Computer Network to Worm Infection," August 2003; CyOTE Program (Idaho National Laboratory), "Precursor Analysis Report: SQL Slammer Worm Infection of Davis-Besse Nuclear Power Plant," March 2023; The Register, "Slammer worm crashed Ohio nuke plant net," August 2003.</em></p>
+      </article>
+    </main>
+
+    <footer class="site-footer">
+      <p>Second Order. Independent notes, public sources only.</p>
+    </footer>
+  </div>
+</body>
+</html>
