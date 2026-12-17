@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Target, 2013: audited compliant on every control that failed. Second Order</title>
+  <meta name="description" content="Target's payment network passed its PCI-DSS audit months before 40 million card numbers left the building through a path the audit said was closed. Compliance measures paperwork, not resistance.">
+  <link rel="stylesheet" href="../style.css">
+</head>
+<body>
+  <div class="wrap">
+    <header class="site-header">
+      <h1><a href="../index.html">Second Order</a></h1>
+      <p class="tagline">How systems behave under pressure, versus how they say they behave.</p>
+    </header>
+
+    <main>
+      <a class="back-link" href="../index.html">&larr; All posts</a>
+
+      <article class="post">
+        <h1>Target, 2013: audited compliant on every control that failed</h1>
+        <p class="post-meta">December 17, 2026</p>
+
+        <p>In September 2013, an auditor signed off on Target's payment network as compliant with PCI-DSS, the card industry's own security standard. Two months later, attackers walked a stolen HVAC contractor's login into that same network and out the other side with 40 million card numbers. Every control the audit checked box by box had already failed, or was about to. Segmentation: audited compliant. Vendor access management: audited compliant. Logging and monitoring: audited compliant. A compliance standard tells you an organization filled in the paperwork correctly. It does not tell you whether the paperwork describes a system that actually resists an attacker. Target is the cleanest demonstration of that gap on record.</p>
+
+        <p>The entry point was Fazio Mechanical Services, a small Pennsylvania refrigeration contractor with about a dozen employees and a free copy of Malwarebytes for protection. Someone there opened a phishing email and got infected with a password-stealing trojan called Citadel. The stolen credentials were for Target's vendor portal, a web application for billing and project paperwork, nothing to do with payments. On its own that's not a disaster. A contractor's billing login should be worth nothing to someone trying to steal credit card data. At Target it was worth everything, because the vendor portal could reach systems it had no business reaching, and from there an attacker could walk, server by server, toward the point-of-sale registers.</p>
+
+        <p>That walk is the part the PCI audit was supposed to prevent. Requirement 1 of the standard is network segmentation: wall off the cardholder data environment so a breach anywhere else in the network can't reach it. Target's auditor checked that box. The Senate Commerce Committee's 2014 staff report on the breach found the isolation wasn't there in practice. Attackers used the vendor portal's access to query Target's Active Directory, found servers named things like "MSSQLSvc/billingServer," and used standard Windows tools, no exotic malware required, to move from a contractor's web form to the machines holding card data. A network a compliance checklist calls segmented and a network that actually stops lateral movement are not the same claim, and nobody was checking which one Target had.</p>
+
+        <p>Target did eventually catch the intrusion, just not through the control an auditor would tick as "working." Six months earlier the company had paid roughly $1.6 million for a FireEye malware detection system, the same vendor used by the Pentagon, and staffed it with a monitoring team in Bangalore. FireEye flagged the malware as a high-priority threat on November 30, 2013, then flagged it again on December 2. The alerts went to Minneapolis. Nobody acted on them. The system even had a feature that auto-deletes flagged malware, which Target's team had switched off, because that feature also deletes plenty of things that aren't malware and nobody wanted to explain a halted email system to their boss. The tool worked exactly as designed. The organization around it had already decided, in advance, not to listen to what it said.</p>
+
+        <p>Put the audit next to the forensic timeline and a pattern appears that should worry anyone who treats compliance certification as a proxy for security. Target's auditor checked segmentation, vendor credential controls, authentication, and logging, and called all of it compliant. Every one of those four areas is where the breach actually happened. That's not one unlucky gap in an otherwise sound system. It's a standard that measures whether a control exists and is documented, while the thing that matters, whether the control actually stops an attacker doing the thing it's meant to stop, sits outside what the audit checks. An auditor confirms a firewall rule is in the configuration file. Nobody confirms the rule covers the path an HVAC vendor's stolen password can actually take.</p>
+
+        <p>This is not a story about one retailer's bad luck or one small contractor's weak antivirus. It's a story about what a compliance badge is actually for. PCI-DSS exists so card networks can point at a retailer and say it met a standard, which matters for liability and insurance, not for keeping attackers out. Treating that badge as evidence of security was the real failure at Target, and it's the same failure every company with a clean audit and a breach the following year keeps making. The paperwork was in order. The network was not. Those two facts coexisted for months, and the audit never noticed because it was never built to.</p>
+
+        <p><em>Sources: U.S. Senate Committee on Commerce, Science, and Transportation (Majority Staff), "A 'Kill Chain' Analysis of the 2013 Target Data Breach," March 2014; Bloomberg Businessweek, "Missed Alarms and 40 Million Stolen Credit Card Numbers: How Target Blew It," March 13, 2014; KrebsOnSecurity, "Target Hackers Broke in Via HVAC Company," February 5, 2014; Reuters, "Target says it declined to act on early alert of cyber breach," March 13, 2014.</em></p>
+      </article>
+    </main>
+
+    <footer class="site-footer">
+      <p>Second Order. Independent notes, public sources only.</p>
+    </footer>
+  </div>
+</body>
+</html>
