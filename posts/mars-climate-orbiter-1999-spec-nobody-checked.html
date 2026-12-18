@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Mars Climate Orbiter, 1999: the spec was right. Nobody checked anyone followed it. Second Order</title>
+  <meta name="description" content="NASA's metric-imperial mix-up gets told as a units joke. The actual interface specification was correct and unambiguous the whole time. A written requirement nobody verifies is the same as no requirement.">
+  <link rel="stylesheet" href="../style.css">
+</head>
+<body>
+  <div class="wrap">
+    <header class="site-header">
+      <h1><a href="../index.html">Second Order</a></h1>
+      <p class="tagline">How systems behave under pressure, versus how they say they behave.</p>
+    </header>
+
+    <main>
+      <a class="back-link" href="../index.html">&larr; All posts</a>
+
+      <article class="post">
+        <h1>Mars Climate Orbiter, 1999: the spec was right. Nobody checked anyone followed it</h1>
+        <p class="post-meta">December 18, 2026</p>
+
+        <p>NASA lost the Mars Climate Orbiter on September 23, 1999, and the story everyone tells is a units joke: one team used pounds, another used newtons, and a $327 million spacecraft burned up because nobody did the conversion. That version is wrong in the way that matters most. The document that specified the units was correct, written down, and handed to both sides months in advance. Lockheed Martin's ground software just didn't follow it, and nobody with the job of checking ever checked. A written requirement that nobody verifies is not a safeguard. It's a piece of paper that happens to describe the failure in advance.</p>
+
+        <p>The spacecraft fired small thrusters periodically to desaturate its reaction wheels, a routine maintenance burn called Angular Momentum Desaturation. Ground software called SM_FORCES calculated how much thrust each burn had actually produced and wrote that number to a file the navigation team used to update the spacecraft's trajectory. The Mars Surveyor Operations Project's own Software Interface Specification said that number had to be in newton-seconds, the metric unit for impulse. Lockheed Martin's software wrote it in pound-seconds instead. Nobody caught the mismatch, so every trajectory update built on that file underestimated the true force of each burn by a factor of 4.45, the exact ratio between a pound and a newton. For nine months the error compounded, burn after burn, until the orbiter arrived roughly 170 kilometers lower than planned and disintegrated in the Martian atmosphere.</p>
+
+        <p>The investigation board's own report lists the real finding plainly: the SM_FORCES software was never tested against the interface specification it was supposed to meet. The software walkthrough that should have caught the mismatch happened without the navigation team's representative in the room, without minutes, and without anyone checking the output units against the written requirement. The spec wasn't ambiguous and it wasn't missing. It was sitting in a document that the one piece of software obligated to follow it never got checked against. A correct spec nobody verifies compliance against gives you nothing. It gives you a legal defense after the fact, which is not the same thing as a working control.</p>
+
+        <p>The system also told the navigation team something was wrong, repeatedly, for months, and the team didn't have the staff or the standing to act on it. The desaturation burns fired 10 to 14 times more often than the mission had planned for, because the orbiter's single asymmetric solar panel caught more sunlight pressure than the symmetric panels on its predecessor, Mars Global Surveyor. A navigation team that expected ten burns and got over a hundred was watching its own model fail in real time, burn after burn, for the entire cruise to Mars. The team was small, new to this specific spacecraft, and had no independent peer review of its own numbers. A trajectory correction maneuver that could have caught the drift got debated and then skipped, for reasons the board's report lists as scheduling and communication, not technical risk. The error wasn't hiding. It was producing visible symptoms nobody with the authority to stop and investigate was free enough, or senior enough, to act on.</p>
+
+        <p>NASA's fix afterward was institutional, not technical: audit unit consistency across every interface, after the fact, on the mission that was still flying. That's the correct response to this specific bug and a non-answer to the actual finding. The actual finding is that a written interface specification only works as a control if somebody is independently tasked with verifying real output against it, before launch, not after a spacecraft goes quiet. Every engineering organization has a drawer full of specs nobody has checked compliance against in years. Most of them aren't wrong yet. That's not reassurance. It's the same gap, just not collected on yet.</p>
+
+        <p><em>Sources: Mars Climate Orbiter Mishap Investigation Board, Phase I Report, November 10, 1999 (llis.nasa.gov); NASA/JPL Lessons Learned entry 740, "Mars Climate Orbiter Mishap"; Mars Climate Orbiter Mishap Investigation Board, Phase II Report, March 2000.</em></p>
+      </article>
+    </main>
+
+    <footer class="site-footer">
+      <p>Second Order. Independent notes, public sources only.</p>
+    </footer>
+  </div>
+</body>
+</html>
