@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>The DAO, 2016: code was law until $60 million was on the line. Second Order</title>
+  <meta name="description" content="Ethereum's founders built The DAO on the promise that code, not people, would settle every dispute. A reentrancy bug drained $60 million, and the community rewrote history with a hard fork. Immutability held right up until it was expensive.">
+  <link rel="stylesheet" href="../style.css">
+</head>
+<body>
+  <div class="wrap">
+    <header class="site-header">
+      <h1><a href="../index.html">Second Order</a></h1>
+      <p class="tagline">How systems behave under pressure, versus how they say they behave.</p>
+    </header>
+
+    <main>
+      <a class="back-link" href="../index.html">&larr; All posts</a>
+
+      <article class="post">
+        <h1>The DAO, 2016: code was law until $60 million was on the line</h1>
+        <p class="post-meta">December 22, 2026</p>
+
+        <p>"Code is law" was never a technical property of blockchains. It was a marketing line, and the first time it got tested against real money, the people who coined it broke it. In June 2016 an attacker drained roughly 3.6 million ether, about $60 million at the time, from a smart contract called The DAO. A month later, Ethereum's developers rewrote the blockchain's history to give the money back. Immutable ledgers turn out to be immutable for small losses and negotiable for large ones. That is the actual lesson of the DAO hack, and it has nothing to do with the bug.</p>
+
+        <p>The DAO was a venture fund built entirely as a smart contract. It raised about 12.7 million ether from roughly 11,000 people in a six-week crowdsale, worth close to $150 million and about 14% of all the ether in existence at the time. Investors got voting rights over which projects the fund would back, and the project's pitch was explicit: no board, no management company, no legal recourse. The contract's code was the entire agreement. If you didn't like a funding vote, you could call a function named splitDAO and walk away with your proportional share of the ether.</p>
+
+        <p>That exit function is what failed. splitDAO sent a departing investor their ether first, then set their internal token balance to zero afterward. Sending ether to a contract address hands control to that contract's own code before the transfer finishes. The attacker's contract used that handoff to call splitDAO again, before its balance had been zeroed, and got paid a second time. Then a third time. The attacker repeated this inside one transaction until it stopped, extracting a third of the fund in about three hours. This bug has a name now, reentrancy, and a known fix: update your records before you let outside code run, not after. In 2016 the fix was already understood by some of the same people who wrote The DAO. A contributor patched the identical pattern in a related function on June 12, five days before the attack. The patch did not reach the live contract in time, because upgrading The DAO required a token holder vote, and nobody voted fast enough.</p>
+
+        <p>So far this is a normal software story: known bug class, slow patch process, expensive outcome. What makes it interesting is what happened next, because the DAO's design had no path back. Its creators had rejected admin keys, pause switches, and upgrade mechanisms on principle. A contract that can be patched by its owners is a contract people have to trust, and the entire pitch of The DAO was that you wouldn't need to trust anyone. That design choice is what turned an exploit into a civilizational crisis for Ethereum, because the only way to fix an unfixable contract is to go underneath it and fix the chain it runs on.</p>
+
+        <p>Ethereum's developers tried the smaller intervention first. A proposed soft fork would have made the network ignore any transaction that touched the attacker's funds, leaving history untouched and just freezing the money in place. Researchers at Cornell found a way to turn that same soft fork into a denial-of-service weapon against the miners running it, and the plan was scrapped within days. What was left was the large intervention: a hard fork that edited account balances directly, moving the stolen ether and nothing else into a contract that let the original investors withdraw their money back. No transaction was reversed on paper. The state was simply rewritten to the number it would have held if the theft never happened, which is a distinction that matters to a compiler and nobody else.</p>
+
+        <p>About 85 to 89% of the network, by a non-binding vote with low turnout, backed the rewrite. The rest kept running the original, unedited chain, which is still trading today as Ethereum Classic, a name that exists purely because enough people disagreed with reversing a theft to keep a separate ledger where the theft stands. Both chains present themselves as legitimate. Only one of them kept the promise it was founded on.</p>
+
+        <p>The honest reading of the DAO hack is not "always use checks-effects-interactions," although that is true and every Solidity tutorial since 2016 teaches it. The honest reading is that immutability was never a property the technology guaranteed. It was a policy the community was willing to enforce, right up until enforcing it would have cost the people who mattered most about $60 million they wanted back. Every blockchain project since has quietly built in some version of what The DAO refused: upgrade proxies, pause guardians, multisig overrides, timelocks that can be skipped by the right keyholders. None of them call this an admission that code was never law. It is one anyway. The ledger only stays immutable for losses small enough that nobody with the power to change it cares to.</p>
+
+        <p><em>Sources: Ethereum Foundation blog posts by Vitalik Buterin, "CRITICAL UPDATE Re: DAO Vulnerability" (June 17, 2016) and "Hard Fork Completed" (July 20, 2016); Emin Gun Sirer et al., "Analysis of the DAO Exploit," Hacking, Distributed (June 18, 2016); contemporaneous reporting in the New York Times, "A Hacking of More Than $50 Million Dashes Hopes in the World of Virtual Currency" (June 17, 2016); U.S. SEC, Report of Investigation Pursuant to Section 21(a), Release No. 81207 (July 25, 2017).</em></p>
+      </article>
+    </main>
+
+    <footer class="site-footer">
+      <p>Second Order. Independent notes, public sources only.</p>
+    </footer>
+  </div>
+</body>
+</html>
