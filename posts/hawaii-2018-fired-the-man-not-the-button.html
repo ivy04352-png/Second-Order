@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Hawaii, 2018: they fired the man who clicked a button. Nobody fired the button. Second Order</title>
+  <meta name="description" content="Hawaii's 2018 false missile alert got filed as human error and closed with one firing. The FCC's own report shows the console let one person send a state-wide warning, gave him no way to tell a drill from a live alert, and had no prepared way to take it back. The error was built in before he arrived for his shift.">
+  <link rel="stylesheet" href="../style.css">
+</head>
+<body>
+  <div class="wrap">
+    <header class="site-header">
+      <h1><a href="../index.html">Second Order</a></h1>
+      <p class="tagline">How systems behave under pressure, versus how they say they behave.</p>
+    </header>
+
+    <main>
+      <a class="back-link" href="../index.html">&larr; All posts</a>
+
+      <article class="post">
+        <h1>Hawaii, 2018: they fired the man who clicked a button. Nobody fired the button</h1>
+        <p class="post-meta">December 24, 2026</p>
+
+        <p>"Human error" is not a cause. It is a decision to stop asking questions at the first person who touched the system. Hawaii's 2018 false missile alert is a clean case of this, because the actual cause sat in the console design, not in the employee who got fired for using it exactly as it let him. One person could send a state-wide warning alone. The screen that was supposed to stop him from sending the wrong one asked a question that didn't distinguish a drill from a real attack. And nobody had written the message that cancels a false alarm, so it took 38 minutes to send one.</p>
+
+        <p>At 8:07 a.m. on January 13, 2018, the Hawaii Emergency Management Agency sent a wireless alert to every phone in the state: "BALLISTIC MISSILE THREAT INBOUND TO HAWAII. SEEK IMMEDIATE SHELTER. THIS IS NOT A DRILL." There was no missile. The alert came from a shift-change exercise that used a recorded script. The script opened and closed with "EXERCISE, EXERCISE, EXERCISE," but the line in the middle, the one meant to sound convincing for training purposes, was the same live-threat wording used in a real alert. The day shift supervisor read that middle section over the phone without repeating the exercise framing around it. The employee taking the call believed he was hearing a real warning.</p>
+
+        <p>He then had to pick an option from a software menu that listed test alerts and live alerts without meaningful separation. He picked the live one. A confirmation screen appeared next, asking him to confirm he wanted to send the alert. It asked the same generic question whether the message underneath it was a test or a live warning to the entire state. A confirmation step that asks the same question regardless of consequence isn't a safeguard. It's a formality that catches nothing, because it never asks the one question that would have caught this: are you sure this is real.</p>
+
+        <p>The design also let this happen with one person. No second operator had to independently confirm the alert before it went out. A control that depends on a single person doing the right thing under stress is not a control. It is a hope with a job title attached.</p>
+
+        <p>What happened after the alert went out matters more than how it started. HI-EMA had no template, no pre-approved message, and no rehearsed procedure for correcting a false alert on the same channel that delivered the original one. Staff corrected it on Twitter and through news outlets within about ten minutes, but the wireless alert system that had told a million people to seek shelter stayed silent for 38 minutes before it told them otherwise. The FCC's report on the incident is explicit that Hawaii had planned for sending alerts and had not planned at all for retracting one. You can build a system that only knows how to escalate. People will treat its silence as confirmation that the warning still stands, because that is the only information they have.</p>
+
+        <p>The state's response was to fire the employee who made the call, and the administrator who ran the agency resigned shortly after. That closes the incident in the sense that it gives the public a name to attach to the failure. It does not close the actual gap, which was present the moment this system was built: no separation between test and live options, a confirmation dialog that doesn't ask the question that matters, one authorized operator instead of two, and no prepared way to say "we were wrong." Every one of those was a design decision made months before anyone picked up the phone that morning. Firing the operator fixed none of them. The FCC's own recommendations afterward, a two-person rule, a false-alert template, clearer separation between drill and live alerts, are an admission that the fix was never about the man. It was about the four things the agency should have built before it let him anywhere near the console.</p>
+
+        <p>Calling this "human error" isn't wrong, exactly. It's just the least useful true thing you could say about it. Every error a person makes happens inside constraints someone else set. The constraints here guaranteed that a confused operator, on any given shift-change morning, could do exactly this and could not undo it quickly. Blaming the operator is cheaper than admitting that, and it is why the same four gaps sat there for years before anyone was forced to close them.</p>
+
+        <p><em>Sources: Federal Communications Commission, Public Safety and Homeland Security Bureau, "Report and Recommendations: Hawaii Emergency Management Agency January 13, 2018 False Alert" (DA 18-357, March 30, 2018); Centers for Disease Control and Prevention, "Public Health Emergency Risk Communication and Social Media Reactions to an Errant Warning of a Ballistic Missile Threat, Hawaii, January 2018," MMWR Vol. 68 (2019); NPR, "Worker Who Sent Hawaii False Alert Thought Missile Attack Was Real, Report Says" (January 30, 2018).</em></p>
+      </article>
+    </main>
+
+    <footer class="site-footer">
+      <p>Second Order. Independent notes, public sources only.</p>
+    </footer>
+  </div>
+</body>
+</html>
