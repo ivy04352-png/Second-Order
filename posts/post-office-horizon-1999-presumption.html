@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Post Office, 1999-2015: the law decided the computer was right before anyone checked | Second Order</title>
+  <meta name="description" content="Britain's Post Office scandal ran on a 1999 change to the law of evidence that made computer output presumed correct. The bugs were real. The law that protected them was the actual mechanism.">
+  <link rel="stylesheet" href="../style.css">
+</head>
+<body>
+  <div class="wrap">
+    <header class="site-header">
+      <h1><a href="../index.html">Second Order</a></h1>
+      <p class="tagline">How systems behave under pressure, versus how they say they behave.</p>
+    </header>
+
+    <main>
+      <article class="post">
+        <h2>Post Office, 1999-2015: the law decided the computer was right before anyone checked</h2>
+        <p class="post-meta">December 25, 2026 &middot; <a href="post-office-horizon-1999-presumption-zh.html">中文</a></p>
+
+        <p>Britain convicted more than 900 sub-postmasters of theft and false accounting between 1999 and 2015, almost all of it on the word of one accounting system called Horizon. Most of the writing about this calls it a story about a buggy program and a company that lied. That is true but it misses the actual mechanism. The law had already decided, before a single discrepancy appeared, that the computer would be believed over the person running the till. The bug didn't create that outcome. It just needed somewhere to land, and the law had built the landing strip years earlier.</p>
+
+        <p>Until 1999, English law required the prosecution to prove a computer was working correctly before its output could go in front of a jury. That rule, section 69 of the Police and Criminal Evidence Act, was a nuisance to prosecutors. Computers were getting harder to audit, not easier, and proving correctness case by case was expensive. The Law Commission reviewed it, decided it served no purpose, and recommended repeal. Parliament agreed in 1999 and replaced it with nothing. The legal default flipped: courts now presume a computer was working correctly unless the defendant can show otherwise.</p>
+
+        <p>Fujitsu rolled out Horizon to UK post offices that same year. The timing is a coincidence of two unrelated government decisions, not a conspiracy, but the consequence was not neutral. A sub-postmaster who found an unexplained shortfall now had the burden of proving the system was wrong, against a company that built it, with no access to its source code, logs, or internal bug tracker. Fujitsu knew by its own account that Horizon had bugs as early as 1999. The Post Office prosecuted people anyway, because the law told the court to start from the assumption that the software was telling the truth.</p>
+
+        <p>This wasn't a passive backdrop. The Post Office's own lawyers and investigators used the presumption as an argument, not just a convenience. When defendants tried to raise doubts about Horizon's reliability, the Post Office's standard response in court was that there was no evidence of a system-wide fault, only this one accusation. Each case got tried in isolation, so no sub-postmaster's lawyer could compare notes with another's, and the statistical pattern across hundreds of nearly identical prosecutions never got in front of a single judge until the group litigation in 2017. A law written to save court time quietly did the opposite: it let the same unexamined software be presumed reliable in case after case for sixteen years.</p>
+
+        <p>The sharpest evidence that the law, not just the code, mattered showed up later. A 2014 Deloitte review found that Fujitsu could alter branch accounts remotely. For years, Fujitsu's own witnesses told courts under oath that this wasn't possible without the sub-postmaster's knowledge. When that claim finally broke apart under cross-examination in the 2019 Bates litigation, it didn't surface because someone decompiled Horizon. It surfaced because a judge forced Fujitsu's own engineer to answer specific questions about specific accounts, the kind of scrutiny the 1999 presumption had spent two decades making unnecessary.</p>
+
+        <p>The honest comparison here is Therac-25, where the hardware failed into a state you could see and the software failed into a state that looked like success. Horizon is the institutional version of the same trap. A ledger mismatch looks exactly like theft and exactly like a bug, and a legal system that assumes the ledger is correct will read every mismatch as theft by default. Nobody needed to forge evidence. They just needed a rule that made the absence of a disproven bug count as proof the system worked.</p>
+
+        <p>The usual response to this story is that England should fix its rules of evidence, and in fact a current Ministry of Justice consultation is doing exactly that. But the deeper claim worth defending is less comfortable: any legal or institutional system that puts the burden of proof on the person challenging a computer, rather than on the party that built and controls it, will eventually produce this outcome, regardless of which country or which software. The 1999 repeal wasn't a one-off mistake. It was a general policy of trusting automated output over human testimony, applied consistently, and Horizon is just the instance that happened to generate enough individual victims to be impossible to bury. Other instances of the same policy are running right now, producing smaller injustices one case at a time, with no 900-person group litigation to make them visible.</p>
+      </article>
+    </main>
+
+    <footer class="site-footer">
+      <p>Second Order. Independent notes, public sources only.</p>
+    </footer>
+  </div>
+</body>
+</html>
